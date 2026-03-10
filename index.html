@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Merger</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="container">
+    <header>
+      <div class="badge">Client-side · No uploads</div>
+      <h1>PDF <span>Merger</span></h1>
+      <p class="subtitle">// drag, drop, reorder, merge — all in your browser</p>
+    </header>
+
+    <!-- Drop Zone -->
+    <div class="dropzone" id="dropzone">
+      <span class="drop-icon">📄</span>
+      <div class="drop-title">Drop PDFs here</div>
+      <div class="drop-sub">or <strong>click to browse</strong> — add as many as you need</div>
+      <input type="file" id="file-input" accept=".pdf" multiple />
+    </div>
+
+    <!-- File List -->
+    <div class="files-section">
+      <div class="files-header">
+        <span class="files-label">Files to merge</span>
+        <span class="count-badge" id="count-badge">0 files</span>
+      </div>
+      <div class="file-list" id="file-list">
+        <div class="empty-state" id="empty-state">no files added yet</div>
+      </div>
+      <p class="hint" id="drag-hint" style="display:none">↕ drag to reorder</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <input class="output-name" type="text" id="output-name" placeholder="merged.pdf" value="merged.pdf" />
+      <button class="merge-btn" id="merge-btn" disabled>Merge PDFs</button>
+    </div>
+
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="status" id="status"></div>
+
+    <footer>
+      <span class="footer-note"><strong>Private</strong> · files never leave your device</span>
+      <button class="clear-btn" id="clear-btn">Clear all</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
